@@ -10,13 +10,13 @@
 		},
 		{
 			"key": "token",
-			"value": "c701b2737aa19cf",
+			"value": "",
 			"type": "default",
 			"enabled": true
 		},
 		{
 			"key": "bookingId",
-			"value": 800,
+			"value": ,
 			"type": "default",
 			"enabled": true
 		}
