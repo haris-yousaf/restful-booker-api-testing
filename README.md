@@ -1,5 +1,7 @@
 # Restful Booker API Testing
 
+[![Restful Booker API Tests](https://github.com/haris-yousaf/restful-booker-api-testing/actions/workflows/newman.yml/badge.svg)](https://github.com/haris-yousaf/restful-booker-api-testing/actions/workflows/newman.yml)
+
 Manual and automated API test suite for the [Restful Booker API](https://restful-booker.herokuapp.com/apidoc/index.html) — a purpose-built REST API for QA practice covering full CRUD operations and token-based authentication.
 
 ---
