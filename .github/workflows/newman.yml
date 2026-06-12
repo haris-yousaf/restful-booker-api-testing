@@ -1,17 +1,31 @@
-name: Automated API tests using Postman CLI
+name: Restful Booker API Tests
 
 on: push
 
 jobs:
-  automated-api-tests:
+  api-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Postman CLI
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Newman and HTMLextra reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run Newman tests
         run: |
-          curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
-      - name: Login to Postman CLI
-        run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
-      - name: Run API tests
-        run: |
-          postman collection run "44470265-671912d2-0bee-467c-8f64-ccfc62a78e2a" -e "44470265-a44b43b4-c9af-44dc-9752-781c31bf3635"
+          newman run postman/restful-booker-collection.json \
+            -e postman/restful-booker-environment.json \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export reports/newman-report.html
+
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newman-report
+          path: reports/newman-report.html
