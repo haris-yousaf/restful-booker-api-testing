@@ -16,7 +16,7 @@
 		},
 		{
 			"key": "bookingId",
-			"value": ,
+			"value": "",
 			"type": "default",
 			"enabled": true
 		}
